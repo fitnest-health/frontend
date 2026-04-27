@@ -46,7 +46,7 @@ const FitnessCenterCard = ({
 }: FitnessCenterCardProps) => {
   const { t } = useI18n();
   return (
-    <article className="flex h-full flex-col gap-6 rounded-4xl border border-[#111729] bg-[#111729] p-7">
+    <article className="flex h-full flex-col gap-6 rounded-4xl border border-[#111729] bg-[#111729] p-7 ">
       <div className="relative h-[250px] w-full overflow-hidden rounded-3xl">
         <Image
           src={image}
@@ -59,8 +59,8 @@ const FitnessCenterCard = ({
       </div>
 
       <div className="space-y-4">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-xl font-semibold leading-s1 text-white">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-xl font-semibold leading-s1 text-white truncate ">
             {name}
           </h3>
           <Badge
@@ -97,8 +97,8 @@ const FitnessCenterCard = ({
           <Button
             asChild
             size="icon"
-            className="size-12 rounded-full bg-[rgba(14,41,61,0.3)] text-white hover:bg-[rgba(14,41,61,0.45)]"
-          >
+            className="size-12 rounded-full  bg-[rgb(0,180,204)] text-white  hover:bg-[rgb(102,210,224)]"
+             onClick={() => alert("Hörmətli İstifadəçi, Zəhmət olmasa Play Store və ya APP Store daxil olaraq FİTNEST mobil tətbiqini yükləyin.")} >
             <Link href={href} aria-label={`${name} ${t.centers.detailsAria}`}>
               <ArrowUpRight className="h-5 w-5" />
             </Link>
