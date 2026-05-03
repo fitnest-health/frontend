@@ -8,6 +8,9 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { Membership } from "../lib/fitness-centers-data";
 import { useI18n } from "@/lib/i18n/provider";
+import { useRouter } from "next/navigation";
+
+
 
 export type FitnessCenterCardProps = {
   name: string;
@@ -45,8 +48,9 @@ const FitnessCenterCard = ({
   href,
 }: FitnessCenterCardProps) => {
   const { t } = useI18n();
+  const router = useRouter();
   return (
-    <article className="flex h-full flex-col gap-6 rounded-4xl border border-[#111729] bg-[#111729] p-7">
+    <article className="flex h-full flex-col gap-6 rounded-4xl border border-[#111729] bg-[#111729] p-7 ">
       <div className="relative h-[250px] w-full overflow-hidden rounded-3xl">
         <Image
           src={image}
@@ -59,8 +63,8 @@ const FitnessCenterCard = ({
       </div>
 
       <div className="space-y-4">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="text-xl font-semibold leading-s1 text-white">
+        <div className="flex items-center justify-between gap-3">
+          <h3 className="text-xl font-semibold leading-s1 text-white  truncate ">
             {name}
           </h3>
           <Badge
@@ -73,7 +77,6 @@ const FitnessCenterCard = ({
             {membershipLabelMap[membership]}
           </Badge>
         </div>
-
         <p className="text-sm font-bold leading-5 text-[#00B4CC]">{category}</p>
 
         <div className="flex items-end justify-between gap-4">
@@ -93,15 +96,14 @@ const FitnessCenterCard = ({
               </span>
             </div>
           </div>
-
           <Button
             asChild
             size="icon"
-            className="size-12 rounded-full bg-[rgba(14,41,61,0.3)] text-white hover:bg-[rgba(14,41,61,0.45)]"
-          >
-            <Link href={href} aria-label={`${name} ${t.centers.detailsAria}`}>
-              <ArrowUpRight className="h-5 w-5" />
-            </Link>
+            className="size-9 rounded-full  bg-[rgb(0,180,204)] text-white  hover:bg-[rgb(102,210,224)]"
+            onClick={() => router.push("/download")} >
+            {/* <Link href={href} aria-label={`${name} ${t.centers.detailsAria}`}>
+            </Link> */}
+            <ArrowUpRight size={12} strokeWidth={1} />
           </Button>
         </div>
       </div>
@@ -110,3 +112,7 @@ const FitnessCenterCard = ({
 };
 
 export default FitnessCenterCard;
+
+
+
+
